@@ -1,4 +1,4 @@
-FROM ghcr.io/cyber-dojo-languages/csharp:4cae4a6
+FROM ghcr.io/cyber-dojo-languages/csharp:988f4a1@sha256:53ace937bc9fad96b4bbe494fe45972fefc904b76c6153be1f682892f9db6b6f
 LABEL maintainer=jon@jaggersoft.com
 
 USER sandbox
@@ -13,4 +13,3 @@ USER root
 # /versions.json belongs to root, so the packages install.sh put in the
 # sandbox user's NuGet cache are recorded now the user is root again.
 RUN bash ./record_versions.sh && rm ./record_versions.sh
-
