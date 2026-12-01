@@ -34,8 +34,12 @@ readonly TFM="net${DOTNET_MAJOR}.0"
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 cd /tmp
 dotnet new install Reqnroll.Templates.DotNet
-dotnet new reqnroll-project --testExecutionFramework nunit --framework "${TFM}" --name temp
-dotnet restore
+# The template's --framework only accepts the frameworks its release lists,
+# which trail new .NET majors. So the template keeps its own default and the
+# installed framework is set as a property on restore and build instead,
+# which takes precedence over the TargetFramework the template wrote.
+dotnet new reqnroll-project --testExecutionFramework nunit --name temp
+dotnet restore -p:TargetFramework="${TFM}"
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # 2. the reference assemblies, from a build of the project the template just
@@ -49,7 +53,7 @@ dotnet restore
 # The template writes temp.csproj into /tmp itself rather than into a
 # directory of its own, so this is already the project's folder.
 cd /tmp
-dotnet build --no-restore
+dotnet build --no-restore -p:TargetFramework="${TFM}"
 
 mkdir -p "${REFS_DIR}"
 cp "bin/Debug/${TFM}"/*.dll "${REFS_DIR}/"
